@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Meine Website</title>
+</head>
+<body>
+    <h1>Aufgabe 1</h1>
+    <p>Ich lerne HTML</p>
+
+    <h3>Aufgabe 1.1</h3>
+    <ul>
+        <li>Mathematik</li>
+        <li>Informatik</li>
+        <li>Englisch</li>
+    </ul>
+
+    <h3>Aufgabe 1.2</h3>
+    <p><a href="https://www.google.com">Google</a></p>
+    <p><a href="https://www.hhu.de">Meine Universität</a></p>
+
+    <h3>Aufgabe 1.3</h3>
+    <img src="lernen.png" alt="Ein Student lernt Informatik">
+
+    <h3>Aufgabe 1.4</h3>
+    <input type="text" name="titel">
+
+    <h3>Aufgabe 1.5</h3>
+
+    <h4>Aufgabe 1.5.1</h4>
+    <form>
+        <input type="text" name="vorname">
+        <input type="text" name="nachname">
+    </form>
+
+    <h4>Aufgabe 1.5.2</h4>
+    <form>
+        <input type="text" name="vorname">
+        <input type="text" name="nachname">
+        <button type="submit">Registrieren</button>
+    </form>
+
+    <h4>Aufgabe 1.5.3</h4>
+    <form action="/notizen" method="post">
+        <input type="text" name="titel">
+        <button type="submit">Notiz speichern</button>
+    </form>
+
+    <h3>Aufgabe 1.6</h3>
+    <form action="/notizen" method="post">
+    <label for="notiz">Titel der Lernnotiz:</label>
+        <input type="text" name ="titel" id ="notiz">
+        <button type="submit">speichern</button>
+    </form>
+
+    <h3>Aufgabe 1.7</h3>
+    <label for="inhalt">Inhalt der Lernnotiz:</label>
+    <textarea name="inhalt" id="inhalt"> </textarea>
+
+    <h3>Aufgabe 1.8</h3>
+    <select name="fach">
+        <option value="mathe">Mathematik</option>
+        <option value="info">Informatik</option>
+        <option value="englisch">Englisch</option>
+        <option value="philo">Philosophie</option>
+    </select>
+
+    <h3>Aufgabe 1.9</h3>
+    <form action="/notizen" method="post">
+        <input type="text" name="titel" required>
+        <textarea name="inhalt" required></textarea>
+        <button type="submit">Notiz speichern</button>
+    </form>
+
+    <h3>Aufgabe 1.10</h3>
+    <form action="/notizen" method="post">
+    <label for="studienTitel">Titel:</label>
+        <input type="text" name="titel" id="studienTitel" required>
+    <label for="studienInhalt">Inhalt:</label>
+        <textarea name="inhalt" id="studienInhalt" required></textarea>
+    <label for="studienFach">Fach:</label>
+        <select name="fach" id="studienFach">
+            <option value="mathe">Mathematik</option>
+            <option value="info">Informatik</option>
+            <option value="englisch">Englisch</option>
+        </select>
+        <button type="submit">Notiz speichern</button>
+    </form>
+</body>
+
+
+
+
+
+</html>

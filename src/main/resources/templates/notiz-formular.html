@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+        <h1>Neue Lernnotiz</h1>
+    <form th:action="@{/notizen/speichern}" th:object="${notizForm}" method="post">
+        <input type="text" th:field="*{titel}">
+        <p th:if="${#fields.hasErrors('titel')}" th:errors="*{titel}"> </p>
+        <textarea th:field="*{inhalt}"></textarea>
+        <button type="submit">Notiz speichern</button>
+    </form>
+</body>
+</html>

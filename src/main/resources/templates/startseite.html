@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h1>Willkommen bei StudyHub</h1>
+    <p th:text="'Ich studiere: '+ ${fach}">Hier erscheint das fach</p>
+    <p th:text="${modul}"></p>
+    <h2>Meine Lernnotiz</h2>
+    <ul>
+        <li th:each="notiz : ${notizen}">
+            <a th:href="@{/notizen/{titel}(titel=${notiz.titel})}" th:text="${notiz.titel}">
+
+            </a>
+
+        </li>
+    </ul>
+        <p th:if="${hatNotizen}">Du hast bereits eine Lernnotiz erstellt</p>
+
+        <p th:unless="${hatNotizen}">Du hast noch keine Lernnotizen erstellt!</p>
+
+        <a th:href="@{/kurse/alle}">Meine Kurse ansehen</a>
+    <br>
+        <a th:href="@{/lernen/{name}(name =${fach})}">Fach öffnen</a>
+    <br>
+    <a th:href="@{/notizen/neu}"> neue Lernnotiz erstellen</a>
+
+</body>
+</html>
