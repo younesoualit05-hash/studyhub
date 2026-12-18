@@ -1,10 +1,12 @@
 package com.example.studyhub;
+import com.example.studyhub.persistence.NotizRepository;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 public class NotizServiceTest {
     @Test
     void testSpeichern() {
-        NotizService service = new NotizService();
+        NotizRepository notizRepository = new NotizRepository();
+        NotizService service = new NotizService(notizRepository);
         NotizForm form = new NotizForm();
 
         form.setTitel("MergeSort");

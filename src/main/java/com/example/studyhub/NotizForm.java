@@ -1,11 +1,13 @@
 package com.example.studyhub;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 
 public class NotizForm {
 
-    @NotBlank(message = "Bitte gib einen titel ein")
+    @NotBlank(message = "Bitte gib einen Titel ein")
+    @Size(max = 50, message = "Maximal 50 Zeichen erlaubt")
     private String titel;
 
     private String inhalt;
