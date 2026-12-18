@@ -6,6 +6,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,7 +18,8 @@ public class StudyHubSeitenController {
     private final NotizService notizService;
 
     @GetMapping("/start")
-    public String start(Model model) {
+    public String start(Model model, Principal principal) {
+        model.addAttribute("benutzer", principal.getName());
         model.addAttribute("fach", "informatik");
         model.addAttribute("modul", "Programmierpraktikum 2");
         model.addAttribute("notizen", notizService.alleNotizen());

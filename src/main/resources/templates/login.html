@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>StudyHub Login</title>
+</head>
+<body>
+
+<h1>StudyHub</h1>
+
+<h2>Bitte melde dich an</h2>
+
+<form th:action="@{/login}" method="post">
+
+  <label>Benutzername:</label>
+  <input type="text" name="username">
+
+  <label>Passwort:</label>
+  <input type="password" name="password">
+
+  <button type="submit">Anmelden</button>
+
+</form>
+
+<p th:if="${param.error}">
+  Benutzername oder Passwort falsch!
+</p>
+
+<p th:if="${param.logout}">
+  Du wurdest erfolgreich abgemeldet.
+</p>
+
+</body>
+</html>

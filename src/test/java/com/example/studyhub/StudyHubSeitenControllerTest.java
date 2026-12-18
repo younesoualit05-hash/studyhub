@@ -1,4 +1,6 @@
 package com.example.studyhub;
+import static org.springframework.security.test.web.servlet
+        .request.SecurityMockMvcRequestPostProcessors.csrf;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
