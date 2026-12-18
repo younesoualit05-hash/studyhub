@@ -1,4 +1,4 @@
-package com.example.studyhub;
+package com.example.studyhub.infrastructure.web;
 
 public class StudyHubLernen {
     public void lerneJava() {

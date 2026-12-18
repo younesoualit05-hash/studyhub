@@ -1,8 +1,7 @@
-package com.example.studyhub;
+package com.example.studyhub.infrastructure.web;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.context.annotation.RequestScope;
 import org.springframework.web.context.annotation.SessionScope;
 
 @RestController

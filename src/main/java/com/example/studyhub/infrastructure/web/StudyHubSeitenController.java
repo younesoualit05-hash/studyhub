@@ -1,5 +1,5 @@
-package com.example.studyhub;
-
+package com.example.studyhub.infrastructure.web;
+import com.example.studyhub.application.NotizService;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -7,8 +7,6 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
-import java.util.ArrayList;
-import java.util.List;
 
 @Controller
 public class StudyHubSeitenController {
@@ -42,10 +40,10 @@ public class StudyHubSeitenController {
     }
 
     @PostMapping("/notizen/speichern")
-    public String speichern(@Valid @ModelAttribute("notizForm") NotizForm form, BindingResult result) {
+        public String speichern(@Valid @ModelAttribute("notizForm") NotizForm form, BindingResult result) {
         if (result.hasErrors()){
             return "notiz-formular";
-        } else { notizService.speichern(form);
+        } else { notizService.speichern(form.getTitel(),form.getInhalt());
             return "redirect:/start";
         }
 

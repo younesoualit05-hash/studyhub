@@ -1,6 +1,7 @@
-package com.example.studyhub.persistence;
+package com.example.studyhub.infrastructure.persistence;
 
 import com.example.studyhub.domain.Lernnotiz;
+import com.example.studyhub.domain.NotizRepository;
 import org.springframework.stereotype.Repository;
 import org.springframework.web.context.annotation.SessionScope;
 
@@ -9,16 +10,24 @@ import java.util.List;
 
 @Repository
 @SessionScope
-public class NotizRepository {
+public class InMemoryNotizRepository
+        implements NotizRepository {
 
-    private final List<Lernnotiz> notizen =
-            new ArrayList<>();
+    private final List<Lernnotiz> notizen
+            = new ArrayList<>();
 
+    @Override
     public void speichern(Lernnotiz notiz) {
         notizen.add(notiz);
     }
 
+    @Override
     public List<Lernnotiz> alleNotizen() {
         return List.copyOf(notizen);
+    }
+
+    @Override
+    public void alleLoeschen() {
+        notizen.clear();
     }
 }

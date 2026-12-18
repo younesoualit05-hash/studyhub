@@ -1,4 +1,4 @@
-package com.example.studyhub;
+package com.example.studyhub.infrastructure.web;
 
 import jakarta.servlet.http.HttpSession;
 import org.springframework.web.bind.annotation.GetMapping;

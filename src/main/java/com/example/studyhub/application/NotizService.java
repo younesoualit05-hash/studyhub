@@ -1,28 +1,27 @@
-package com.example.studyhub;
-
+package com.example.studyhub.application;
 import com.example.studyhub.domain.Lernnotiz;
-import com.example.studyhub.persistence.NotizRepository;
 import org.springframework.stereotype.Service;
-
+import com.example.studyhub.domain.NotizRepository;
 import java.util.List;
 
 @Service
 public class NotizService {
 
     private final NotizRepository repository;
+    private final BenachrichtigungSender sender;
 
-    public NotizService(NotizRepository repository) {
+    public NotizService(NotizRepository repository,BenachrichtigungSender sender) {
         this.repository = repository;
+        this.sender = sender;
     }
 
-    public void speichern(NotizForm form) {
+    public void speichern(String titel, String inhalt) {
 
-        Lernnotiz notiz = new Lernnotiz(
-                form.getTitel(),
-                form.getInhalt()
-        );
+        Lernnotiz notiz = new Lernnotiz(titel, inhalt);
 
         repository.speichern(notiz);
+
+        sender.senden("Neue Lernnotiz: " + titel);
     }
 
     public List<Lernnotiz> alleNotizen() {
@@ -36,7 +35,8 @@ public class NotizService {
     public boolean hatNotizen() {
         return !repository.alleNotizen().isEmpty();
     }
-        public void alleloeschen() {
-            alleNotizen().clear();
-        }
+
+    public void alleLoeschen() {
+        repository.alleLoeschen();
+    }
 }

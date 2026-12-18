@@ -1,4 +1,4 @@
-package com.example.studyhub;
+package com.example.studyhub.infrastructure.web;
 
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;

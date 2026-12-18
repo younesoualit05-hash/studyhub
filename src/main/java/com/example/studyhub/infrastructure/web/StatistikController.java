@@ -1,6 +1,7 @@
-package com.example.studyhub;
+package com.example.studyhub.infrastructure.web;
 
 
+import com.example.studyhub.application.NotizService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 

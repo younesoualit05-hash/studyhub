@@ -1,6 +1,12 @@
 package com.example.studyhub.domain;
 import java.util.UUID;
 
+import org.springframework.context.annotation.Import;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+
+
+
+
 public class Lernnotiz {
 
     private final UUID id;

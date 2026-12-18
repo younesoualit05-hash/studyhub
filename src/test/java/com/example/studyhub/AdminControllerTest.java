@@ -1,10 +1,13 @@
 package com.example.studyhub;
-import com.example.studyhub.AdminController;
-import com.example.studyhub.SecurityConfig;
+import com.example.studyhub.infrastructure.security.SecurityConfig;
+import com.example.studyhub.application.NotizService;
+import com.example.studyhub.infrastructure.web.AdminController;
+import com.example.studyhub.infrastructure.web.StudyHubSeitenController;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestBuilders.formLogin;
 import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.authenticated;
@@ -17,13 +20,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import org.springframework.security.test.context.support.WithMockUser;
 
-@WebMvcTest(AdminController.class)
+@WebMvcTest({AdminController.class, StudyHubSeitenController.class})
 @Import(SecurityConfig.class)
 class AdminControllerTest {
 
     @Autowired
     MockMvc mockMvc;
-
+    @MockitoBean
+    private NotizService notizService;
     @Test
     void testOhneAnmeldung() throws Exception {
 
@@ -40,10 +44,10 @@ class AdminControllerTest {
     }
 
     @Test
-    @WithMockUser(username="admin", roles="Admin")
+    @WithMockUser(username="admin", roles="ADMIN")
     void testAdminZugriff() throws Exception  {
         mockMvc.perform(get("/admin")).andExpect(status().isOk())
-                .andExpect(content().string("Willkommen im Admin Bereich"));
+                .andExpect(content().string("Willkommen im Admin-Bereich!"));
     }
     @Test
     void testAdminZugriff2() throws Exception {

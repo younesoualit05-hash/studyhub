@@ -1,8 +1,7 @@
-package com.example.studyhub;
+package com.example.studyhub.infrastructure.web;
 
 import java.security.Principal;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.security.core.Authentication;
